@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>アイドル運営の達人 | MyWife! Official Management Sim</title>
+  <meta name="description" content="アイドルグループ「MyWife!」のプロデューサーとして、スカウト・マーケティング・スキャンダル対応を決断し、伝説のグループへ導く運営シミュレーションゲーム。">
+  <meta property="og:title" content="アイドル運営の達人 — MyWife!">
+  <meta property="og:description" content="2026年から始まるアイドル運営シミュレーション。あなたの決断でMyWife!を頂点へ。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-stage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Hero Header with External Stage Artwork -->
+    <header class="hero-header">
+      <div class="hero-media">
+        <img
+          id="heroBannerImg"
+          src="assets/hero-stage.jpg"
+          data-fallback-png="assets/hero-stage.png"
+          alt="MyWife! ライブステージ"
+          class="hero-img"
+        >
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-top-row">
+          <div class="brand">
+            <span class="brand-kicker">IDOL MANAGEMENT SIMULATION</span>
+            <h1 class="brand-title">アイドル運営の達人</h1>
+            <span class="brand-sub">担当グループ：<strong>MyWife!</strong></span>
+          </div>
+          <div class="header-actions">
+            <button type="button" id="soundToggleBtn" class="btn-glass" aria-pressed="true">♪ 音：ON</button>
+            <button type="button" id="rosterOpenBtn" class="btn-glass">メンバー表</button>
+            <button type="button" id="helpOpenBtn" class="btn-glass">遊び方</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status Dashboard -->
+    <section class="status-grid" aria-label="グループの状況">
+      <div class="stat-card">
+        <span class="stat-label">ACTIVITY YEAR</span>
+        <span id="statYear" class="stat-value">2026年</span>
+        <span id="statTenure" class="stat-meta">活動1年目</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">TOTAL FANS</span>
+        <span id="statFans" class="stat-value">1,000人</span>
+        <span id="statSlump" class="stat-meta">連続不振 0 / 3年（年+5%未満）</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">GROUP UNITY</span>
+        <span id="statUnity" class="stat-value">70%</span>
+        <div class="bar-track" aria-hidden="true">
+          <div id="unityBar" class="bar-fill" style="width: 70%;"></div>
+        </div>
+        <span id="statRisk" class="stat-meta">不祥事リスク：標準</span>
+      </div>
+      <button type="button" id="memberStatBtn" class="stat-card stat-card-btn" aria-label="メンバー表を開く">
+        <span class="stat-label-row">
+          <span class="stat-label">ROSTER</span>
+          <span class="stat-link">一覧・管理 ›</span>
+        </span>
+        <span id="statMembers" class="stat-value">4名 / 上限10</span>
+        <span id="statAge" class="stat-meta">平均 19.5歳 ／ 能力 54</span>
+        <span id="statAbilityMeta" class="stat-meta">総合伸び率 99%</span>
+      </button>
+    </section>
+
+    <!-- Event Decision Card -->
+    <main id="eventCard" class="card card-main" aria-live="polite">
+      <div class="scene-banner" id="eventSceneBanner">
+        <img id="eventSceneImg" class="scene-img" src="assets/event-marketing.jpg" alt="" aria-hidden="true">
+        <div class="scene-scrim"></div>
+        <div class="scene-overlay">
+          <span id="eventCategory" class="badge">マーケティング</span>
+          <span id="eventYearTag" class="year-tag">2026年の経営判断</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <h2 id="eventTitle" class="event-title"></h2>
+        <div id="eventSpotlight" class="spotlight-row hidden"></div>
+        <p id="eventDesc" class="event-desc"></p>
+        <div id="choicesContainer" class="choices"></div>
+        <div id="scoutContainer" class="choices hidden"></div>
+      </div>
+    </main>
+
+    <!-- Annual Outcome Card -->
+    <section id="outcomeCard" class="card card-main hidden" aria-live="polite">
+      <div class="card-body">
+        <div class="event-meta">
+          <span id="outcomeCategory" class="badge">年次報告</span>
+          <span id="outcomeYearTag" class="year-tag">2026年の結果</span>
+        </div>
+        <div id="outcomeBox" class="outcome-box">
+          <h2 id="outcomeHeadline" class="outcome-headline"></h2>
+          <p id="outcomeText" class="outcome-text"></p>
+        </div>
+
+        <div id="awakeningBox" class="awakening-box hidden">
+          <img
+            id="awakeningBgImg"
+            class="awakening-bg-img"
+            src="assets/awakening-bg.jpg"
+            data-fallback-png="assets/awakening-bg.png"
+            alt=""
+            aria-hidden="true"
+          >
+          <div class="awakening-scrim"></div>
+          <div class="awakening-inner">
+            <div id="awakeningAvatar" class="avatar-box avatar-lg"></div>
+            <div class="awakening-body">
+              <span class="awakening-tag">✦ AWAKENING / 覚醒イベント</span>
+              <h3 id="awakeningTitle" class="awakening-title"></h3>
+              <p id="awakeningDesc" class="awakening-desc"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="delta-list">
+          <div class="delta-item">
+            <span class="delta-label">ファン数の推移</span>
+            <span id="deltaFans" class="delta-value"></span>
+            <span id="deltaFansSub" class="delta-sub"></span>
+          </div>
+          <div class="delta-item">
+            <span class="delta-label">団結力の推移</span>
+            <span id="deltaUnity" class="delta-value"></span>
+            <span id="deltaUnitySub" class="delta-sub"></span>
+          </div>
+        </div>
+        <div id="memberStrip" class="member-strip"></div>
+        <div id="outcomeNotice" class="notice-box hidden"></div>
+        <button type="button" id="nextYearBtn" class="btn-primary">次の年へ進む</button>
+      </div>
+    </section>
+
+    <!-- Final Result Card -->
+    <section id="endCard" class="card card-main hidden" aria-live="polite">
+      <div class="card-body">
+        <span id="endRank" class="result-rank">評価</span>
+        <h2 id="endTitle" class="result-title">MyWife! 解散</h2>
+        <p id="endReason" class="event-desc"></p>
+        <div class="summary-grid">
+          <div class="delta-item">
+            <span class="delta-label">最終ファン数</span>
+            <span id="endFans" class="delta-value"></span>
+          </div>
+          <div class="delta-item">
+            <span class="delta-label">最大ファン数</span>
+            <span id="endPeakFans" class="delta-value"></span>
+          </div>
+          <div class="delta-item">
+            <span class="delta-label">活動期間</span>
+            <span id="endPeriod" class="delta-value"></span>
+          </div>
+          <div class="delta-item">
+            <span class="delta-label">自己ベスト</span>
+            <span id="endBest" class="delta-value"></span>
+          </div>
+        </div>
+        <div class="share-panel">
+          <img id="resultPreviewImg" class="share-preview-img" alt="MyWife! リザルト画像プレビュー">
+          <div class="share-actions">
+            <button type="button" id="shareXBtn" class="btn-primary is-accent">リザルト画像でXに投稿</button>
+            <button type="button" id="saveImgBtn" class="btn-secondary">画像を保存</button>
+          </div>
+          <p id="shareFeedback" class="share-feedback hidden"></p>
+        </div>
+        <div class="history-wrap">
+          <h3 class="history-title">MyWife! 活動の軌跡</h3>
+          <ul id="historyList" class="history-list"></ul>
+        </div>
+        <button type="button" id="restartBtn" class="btn-primary">もう一度プロデュースする</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="helpModalTitle" class="modal-title">遊び方</h2>
+        <span class="modal-sub">MyWife! 運営方針</span>
+      </div>
+      <ol class="howto-lines">
+        <li>2026年から毎年1つの判断を行い、グループ「MyWife!」のファン数を伸ばします。</li>
+        <li>団結力が低いと不祥事や衝突が増え、平均年齢やメンバーの能力値によってファンの伸びが変わります。</li>
+        <li>3年連続の不振（年+5%未満）、団結力0%、または平均25歳超の結婚解散イベント等で終了です。</li>
+      </ol>
+      <button type="button" id="helpCloseBtn" class="btn-primary">プロデュースをはじめる</button>
+    </div>
+  </div>
+
+  <!-- Roster Modal -->
+  <div id="rosterModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="rosterModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="rosterModalTitle" class="modal-title">MyWife! メンバー表</h2>
+        <span id="rosterSummary" class="modal-sub"></span>
+      </div>
+      <p id="rosterNote" class="roster-note"></p>
+      <div id="gradConfirmBox" class="confirm-panel hidden">
+        <p id="gradConfirmText" class="confirm-text"></p>
+        <div class="confirm-actions">
+          <button type="button" id="gradCancelBtn" class="btn-secondary">取り消す</button>
+          <button type="button" id="gradConfirmBtn" class="btn-danger-solid">卒業させる</button>
+        </div>
+      </div>
+      <div class="roster-section">
+        <h3 class="roster-heading">現役メンバー</h3>
+        <div id="activeRosterList" class="roster-list"></div>
+      </div>
+      <div id="formerSection" class="roster-section hidden">
+        <h3 class="roster-heading">卒業・退所メンバー</h3>
+        <table class="roster-table" aria-label="卒業・退所メンバー一覧">
+          <thead>
+            <tr>
+              <th>名前</th>
+              <th>離脱時</th>
+              <th>在籍</th>
+              <th>区分</th>
+            </tr>
+          </thead>
+          <tbody id="formerRosterBody"></tbody>
+        </table>
+      </div>
+      <button type="button" id="rosterCloseBtn" class="btn-primary">閉じる</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
