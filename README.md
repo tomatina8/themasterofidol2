@@ -7,10 +7,10 @@
 ```text
 .
 ├── index.html          # メインHTML（OGP・レスポンシブ対応）
-├── style.css           # ダークステージ＆シャンパンゴールドUI
-├── app.js              # ゲームロジック・Web Audio BGM/SE・リザルト画像生成
+├── style.css           # ダークステージ＆シャンパンゴールドUI＋合成レイヤーCSS
+├── app.js              # ゲームロジック・レイヤー合成アバター・Web Audio BGM/SE
 ├── .nojekyll           # GitHub Pages 静的配信設定
-└── assets/             # 外部画像アセットフォルダ
+└── assets/
     ├── hero-stage.jpg
     ├── member-mizuki.jpg
     ├── member-rin.jpg
@@ -20,12 +20,22 @@
     ├── event-scout.jpg
     ├── event-scandal.jpg
     ├── event-management.jpg
-    └── awakening-bg.jpg
+    ├── awakening-bg.jpg
+    └── parts/                  # 追加メンバー用 透過PNG合成パーツ
+        ├── hair-ponytail.png
+        ├── hair-twintail.png
+        ├── hair-wave.png
+        ├── hair-short.png
+        ├── hair-bun.png
+        ├── acc-tiara.png
+        ├── acc-ribbon.png
+        ├── acc-sparkle.png
+        └── acc-frame.png
 ```
 
 ## GitHub Pages での公開手順
 
-1. `assets/` フォルダ内に上記の10枚の画像を配置します（`.jpg` / `.png` 両対応）。
+1. `assets/` および `assets/parts/` にそれぞれの画像を配置します。
 2. GitHub で新しいパブリックリポジトリを作成します。
 3. このフォルダの中身をすべてアップロード（または `git push`）します。
 4. リポジトリの **Settings > Pages** を開き、Source を `Deploy from a branch`、Branch を `main` / `/ (root)` にして **Save** をクリックします。

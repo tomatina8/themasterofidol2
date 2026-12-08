@@ -379,8 +379,43 @@
         };
       }
 
+      const ADDITIONAL_HAIR_BASES = [
+        "assets/parts/hair-ponytail",
+        "assets/parts/hair-twintail",
+        "assets/parts/hair-wave",
+        "assets/parts/hair-short",
+        "assets/parts/hair-bun"
+      ];
+
+      function getLayeredRecipe(member) {
+        const seed = (member && member.name ? member.name : "trainee") + "_" + (member && member.joinedYear ? member.joinedYear : "new");
+        const h = hashString(seed);
+        const v = (member && member.visual) ? member.visual : generateVisualFromSeed(seed);
+        return {
+          hairBase: ADDITIONAL_HAIR_BASES[(v.hairStyle + h) % ADDITIONAL_HAIR_BASES.length],
+          bgIdx: (v.bgPattern + (h >> 2)) % 6,
+          toneIdx: (v.hairTone + (h >> 4)) % 5,
+          accType: (v.accessory + (h >> 6)) % 4, // 0:なし, 1:ティアラ, 2:リボン, 3:ティアラ+リボン
+          hasSparkle: ((h >> 8) % 2) === 0,
+          hasFrame: ((h >> 9) % 3) !== 0
+        };
+      }
+
+      function createPartLayerImg(basePath, className, altText, onAllFail) {
+        const img = document.createElement("img");
+        img.className = "avatar-layer " + className;
+        img.alt = altText || "";
+        img.src = basePath + ".png";
+        attachImageFallback(img, basePath + ".jpg", function () {
+          if (typeof onAllFail === "function") onAllFail(img);
+          else img.remove();
+        });
+        return img;
+      }
+
       function renderMemberAvatar(container, member) {
         if (!container) return;
+        // 初期メンバー（専用ポートレートあり）
         if (member && member.portraitBase) {
           container.innerHTML = "";
           const img = document.createElement("img");
@@ -390,9 +425,45 @@
             container.innerHTML = createMemberAvatarSVG(member);
           });
           container.appendChild(img);
-        } else {
-          container.innerHTML = createMemberAvatarSVG(member);
+          return;
         }
+
+        // 追加メンバー・スカウト候補（透過PNGパーツのランダムレイヤー合成）
+        const recipe = getLayeredRecipe(member);
+        container.innerHTML = "";
+        const stage = document.createElement("div");
+        stage.className = "avatar-stage avatar-bg-" + recipe.bgIdx;
+
+        // 1) 髪型・キャラクターベース（未配置ならSVGへフォールバック）
+        const baseImg = createPartLayerImg(
+          recipe.hairBase,
+          "avatar-layer-base avatar-tone-" + recipe.toneIdx,
+          (member && member.name) ? member.name : "メンバー",
+          function () {
+            container.innerHTML = createMemberAvatarSVG(member);
+          }
+        );
+        stage.appendChild(baseImg);
+
+        // 2) キラキラ・花びらエフェクト
+        if (recipe.hasSparkle) {
+          stage.appendChild(createPartLayerImg("assets/parts/acc-sparkle", "avatar-layer-fx", ""));
+        }
+
+        // 3) アクセサリー（ミニティアラ / リボン）
+        if (recipe.accType === 1 || recipe.accType === 3) {
+          stage.appendChild(createPartLayerImg("assets/parts/acc-tiara", "avatar-layer-tiara", ""));
+        }
+        if (recipe.accType === 2 || recipe.accType === 3) {
+          stage.appendChild(createPartLayerImg("assets/parts/acc-ribbon", "avatar-layer-ribbon", ""));
+        }
+
+        // 4) ゴールドフレーム装飾
+        if (recipe.hasFrame) {
+          stage.appendChild(createPartLayerImg("assets/parts/acc-frame", "avatar-layer-fx", ""));
+        }
+
+        container.appendChild(stage);
       }
 
       function updateEventSceneImage(ev) {
